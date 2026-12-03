@@ -15,8 +15,6 @@ test('Role Hierarchy: Config definitions match user specifications', () => {
   assert.equal(ROLE_HIERARCHY.SP_TICKET, '1545295139390619768');
 
   // Tier 1 (Owner only)
-  assert.equal(COMMAND_TIERS['setup-prism'], 1);
-  assert.equal(COMMAND_TIERS['prism-admin'], 1);
   assert.equal(COMMAND_TIERS['doantu-admin'], 1);
   assert.equal(COMMAND_TIERS['hsk-admin'], 1);
 
@@ -92,7 +90,7 @@ test('Role Hierarchy: checkCommandRoleHierarchy enforces inheritance and restric
   const ticketInter = makeInteraction(ROLE_HIERARCHY.SP_TICKET);
   const everyoneInter = makeInteraction(null);
 
-  // 1. Tier 1 commands (e.g. /doantu-admin, /hsk-admin, /setup-prism, /prism-admin)
+  // 1. Tier 1 commands (e.g. /doantu-admin, /hsk-admin)
   assert.equal(checkCommandRoleHierarchy(ownerInter, 'doantu-admin').allowed, true);
   assert.equal(checkCommandRoleHierarchy(adminInter, 'doantu-admin').allowed, false);
   assert.equal(checkCommandRoleHierarchy(ticketInter, 'doantu-admin').allowed, false);
@@ -129,8 +127,6 @@ test('Role Hierarchy: checkCommandRoleHierarchy enforces inheritance and restric
 
 test('Role Hierarchy: Command builders have Administrator default member permissions', async () => {
   const commandsToTest = [
-    { name: 'setup-prism', path: '../src/commands/Games/setupPrism.js' },
-    { name: 'prism-admin', path: '../src/commands/Games/prismAdmin.js' },
     { name: 'doantu-admin', path: '../src/commands/Games/doantuAdmin.js' },
     { name: 'hsk-admin', path: '../src/commands/Games/hskAdmin.js' },
     { name: 'xoatinnhan', path: '../src/commands/Games/xoatinnhan.js' },

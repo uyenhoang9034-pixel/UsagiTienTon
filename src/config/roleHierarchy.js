@@ -24,8 +24,6 @@ export const ROLE_HIERARCHY = Object.freeze({
 
 export const COMMAND_TIERS = Object.freeze({
   // BẬC 1: Chỉ Owner (1541303749916754001)
-  'setup-prism': 1,
-  'prism-admin': 1,
   'doantu-admin': 1,
   'hsk-admin': 1,
   'spark': 1,
