@@ -70,7 +70,7 @@ export async function handleAIChatMessage(message, client) {
 
   // Bỏ qua nếu tin nhắn bắt đầu bằng prefix lệnh bot hoặc các lệnh prefix dùng chung (& / !)
   const prefix = getCommandPrefix();
-  if ((prefix && content.startsWith(prefix)) || /^[&!](?:tip|pro5|profile|giabk|random|rd)(?:\s|$)/i.test(content)) {
+  if ((prefix && content.startsWith(prefix)) || /^[&!](?:random|rd)(?:\s|$)/i.test(content)) {
     return false;
   }
 

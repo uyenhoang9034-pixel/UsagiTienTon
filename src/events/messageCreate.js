@@ -13,7 +13,6 @@ import { handleAIChatMessage } from '../services/ai/aiChatManager.js';
 import { handleThanVanTuBan } from '../services/thanVanTuBanService.js';
 import { handleQuoteTrigger } from '../services/quotes/quoteService.js';
 import { handleRandomMessage } from '../services/randomService.js';
-import { handleBookingMessage } from '../services/bookingService.js';
 import { handleForumStoreMessage } from '../services/forumStoreService.js';
 import { handleServiceTicketMessage } from '../services/serviceTicketService.js';
 import { handleCustomerSpendingMessage } from '../services/customerSpendingService.js';
@@ -126,15 +125,6 @@ export default {
       }
     } catch (forumStoreError) {
       logger.error('Error handling Forum Store trigger:', forumStoreError);
-    }
-
-    try {
-      const bookingProcessed = await handleBookingMessage(message, client);
-      if (bookingProcessed) {
-        return;
-      }
-    } catch (bookingError) {
-      logger.error('Error handling Booking trigger:', bookingError);
     }
 
     try {

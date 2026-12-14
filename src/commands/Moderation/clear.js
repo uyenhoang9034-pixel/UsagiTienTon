@@ -1,10 +1,5 @@
 import { SlashCommandBuilder, PermissionFlagsBits, MessageFlags } from 'discord.js';
 import {
-  isBookingAdmin,
-  isBookingTicketChannel,
-  deleteBookingTicket,
-} from '../../services/bookingService.js';
-import {
   isServiceTicketStaff,
   isServiceTicketChannel,
   getServiceTicketRecord,
@@ -27,48 +22,16 @@ export default {
         interaction.channel?.id,
       );
 
-      if (isServiceTicketChannel(interaction.channel, serviceRecord)) {
-        if (!isServiceTicketStaff(interaction.member, interaction.user.id, client)) {
-          return interaction.reply({
-            content: '❌ Chỉ `@SP Ticket` hoặc Admin mới có quyền xóa ticket dịch vụ!',
-            flags: MessageFlags.Ephemeral,
-          });
-        }
-
-        if (typeof interaction.deferReply === 'function' && !interaction.deferred && !interaction.replied) {
-          await interaction.deferReply({ flags: MessageFlags.Ephemeral }).catch(() => {});
-        }
-
-        await deleteServiceTicket({
-          channel: interaction.channel,
-          executor: interaction.user,
-          client,
-          sendDmTranscript: false,
-          reason: 'Xóa ticket bằng lệnh /clear',
-        });
-
-        const serviceSuccessText = '🗑️ Đã lưu transcript vào kênh log và đang xóa kênh ticket trong giây lát...';
-        if (interaction.deferred && typeof interaction.editReply === 'function') {
-          await interaction.editReply({ content: serviceSuccessText }).catch(() => {});
-        } else if (typeof interaction.reply === 'function') {
-          await interaction.reply({
-            content: serviceSuccessText,
-            flags: MessageFlags.Ephemeral,
-          }).catch(() => {});
-        }
-        return;
-      }
-
-      if (!(await isBookingAdmin(interaction.member, interaction.user.id, client))) {
+      if (!isServiceTicketChannel(interaction.channel, serviceRecord)) {
         return interaction.reply({
-          content: '❌ Chỉ Admin / Staff mới có quyền xóa ticket!',
+          content: '❌ Lệnh **/clear** chỉ có thể sử dụng bên trong các kênh ticket dịch vụ!',
           flags: MessageFlags.Ephemeral,
         });
       }
 
-      if (!isBookingTicketChannel(interaction.channel)) {
+      if (!isServiceTicketStaff(interaction.member, interaction.user.id, client)) {
         return interaction.reply({
-          content: '❌ Lệnh **/clear** chỉ có thể sử dụng bên trong các kênh ticket!',
+          content: '❌ Chỉ `@SP Ticket` hoặc Admin mới có quyền xóa ticket dịch vụ!',
           flags: MessageFlags.Ephemeral,
         });
       }
@@ -77,19 +40,20 @@ export default {
         await interaction.deferReply({ flags: MessageFlags.Ephemeral }).catch(() => {});
       }
 
-      await deleteBookingTicket({
+      await deleteServiceTicket({
         channel: interaction.channel,
         executor: interaction.user,
         client,
+        sendDmTranscript: false,
         reason: 'Xóa ticket bằng lệnh /clear',
       });
 
-      const successText = '🗑️ Đã lưu transcript vào kênh log và đang xóa kênh ticket trong giây lát...';
+      const serviceSuccessText = '🗑️ Đã lưu transcript vào kênh log và đang xóa kênh ticket trong giây lát...';
       if (interaction.deferred && typeof interaction.editReply === 'function') {
-        await interaction.editReply({ content: successText }).catch(() => {});
+        await interaction.editReply({ content: serviceSuccessText }).catch(() => {});
       } else if (typeof interaction.reply === 'function') {
         await interaction.reply({
-          content: successText,
+          content: serviceSuccessText,
           flags: MessageFlags.Ephemeral,
         }).catch(() => {});
       }

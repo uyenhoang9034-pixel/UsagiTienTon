@@ -174,11 +174,6 @@ test('skips TTS events and interactions by default, and loads them when ENABLE_T
 
     assert.ok(client.buttons.has('rd_reroll_num'));
     assert.ok(client.buttons.has('rd_reroll_choice'));
-    assert.ok(client.buttons.has('hw_prev'));
-    assert.ok(client.buttons.has('hw_next'));
-    assert.ok(client.buttons.has('hw_flip'));
-    assert.ok(client.buttons.has('hw_heart'));
-    assert.ok(client.buttons.has('hw_book'));
     assert.ok(client.buttons.has('doantu_hint'));
     assert.ok(client.buttons.has('hsk_home'));
     assert.ok(client.buttons.has('st_tos'));
@@ -186,7 +181,6 @@ test('skips TTS events and interactions by default, and loads them when ENABLE_T
     assert.ok(client.buttons.has('st_open_support'));
     assert.ok(client.buttons.has('st_delete'));
     assert.ok(client.selectMenus.has('hsk_select_band'));
-    assert.ok(client.modals.has('hw_modal_book'));
     assert.ok(client.modals.has('st_modal_buy'));
     assert.ok(client.modals.has('st_modal_support'));
     assert.ok(client.modals.has('doantu_modal_time'));
@@ -196,7 +190,6 @@ test('skips TTS events and interactions by default, and loads them when ENABLE_T
       assert.ok(
         name.startsWith('excuse') ||
           name.startsWith('rd') ||
-          name.startsWith('hw') ||
           name.startsWith('st_') ||
           name.startsWith('doantu') ||
           name.startsWith('hsk'),
