@@ -26,8 +26,6 @@ export const COMMAND_TIERS = Object.freeze({
   // BẬC 1: Chỉ Owner (1541303749916754001)
   'doantu-admin': 1,
   'hsk-admin': 1,
-  'spark': 1,
-  'spark-admin': 1,
   'xuongnoel-admin': 1,
 
   // BẬC 2: Admin cấp cao (1545305594712432640) + Owner

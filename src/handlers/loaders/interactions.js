@@ -38,12 +38,6 @@ const BASE_ALLOWED_INTERACTION_PATTERNS = [
   /^modals\/doantu\/.*\.js$/,
   /^modals\/hsk.*\.js$/,
   /^modals\/hsk\/.*\.js$/,
-  /^buttons\/spark.*\.js$/,
-  /^buttons\/spark\/.*\.js$/,
-  /^selectMenus\/spark.*\.js$/,
-  /^selectMenus\/spark\/.*\.js$/,
-  /^modals\/spark.*\.js$/,
-  /^modals\/spark\/.*\.js$/,
 ];
 
 const TTS_INTERACTION_PATTERNS = [
