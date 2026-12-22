@@ -8,7 +8,6 @@ import {
 } from '../utils/messageAdapter.js';
 import { resolveCommandAlias } from '../config/commands/commandAliases.js';
 import { getCommandPrefix } from '../config/bot.js';
-import { isTTSEnabledByEnv } from '../config/ttsConfig.js';
 import { handleAIChatMessage } from '../services/ai/aiChatManager.js';
 import { handleThanVanTuBan } from '../services/thanVanTuBanService.js';
 import { handleQuoteTrigger } from '../services/quotes/quoteService.js';
@@ -17,8 +16,6 @@ import { handleForumStoreMessage } from '../services/forumStoreService.js';
 import { handleServiceTicketMessage } from '../services/serviceTicketService.js';
 import { handleCustomerSpendingMessage } from '../services/customerSpendingService.js';
 import { handleWordGuessMessage } from '../services/wordGuessService.js';
-
-let cachedHandleTTSMessage = null;
 
 export default {
   name: Events.MessageCreate,
@@ -35,18 +32,6 @@ export default {
       }
     } catch (aiError) {
       logger.error('Error handling AI chat message:', aiError);
-    }
-
-    if (isTTSEnabledByEnv()) {
-      try {
-        cachedHandleTTSMessage ??= (await import('../services/tts/ttsManager.js')).handleTTSMessage;
-        const handledByTTS = await cachedHandleTTSMessage(message, client);
-        if (handledByTTS) {
-          return;
-        }
-      } catch (ttsError) {
-        logger.error('Error handling TTS message:', ttsError);
-      }
     }
 
     try {

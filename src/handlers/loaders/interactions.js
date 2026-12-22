@@ -4,15 +4,11 @@ import { fileURLToPath, pathToFileURL } from 'url';
 import { dirname } from 'path';
 
 import { logger } from '../../utils/logger.js';
-import { isTTSEnabledByEnv } from '../../config/ttsConfig.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 /**
- * Usagi:
- * - TTS buttons & select menus
- *
  * Loader không được để 1 file interaction lỗi kéo sập toàn bộ hệ thống.
  */
 const interactionTypes = ['buttons', 'selectMenus', 'modals'];
@@ -40,28 +36,8 @@ const BASE_ALLOWED_INTERACTION_PATTERNS = [
   /^modals\/hsk\/.*\.js$/,
 ];
 
-const TTS_INTERACTION_PATTERNS = [
-  /^buttons\/tts.*\.js$/,
-  /^buttons\/tts\/.*\.js$/,
-  /^selectMenus\/tts.*\.js$/,
-  /^selectMenus\/tts\/.*\.js$/,
-  /^modals\/tts.*\.js$/,
-  /^modals\/tts\/.*\.js$/,
-];
-
 function isAllowedInteraction(relativePath) {
-  if (BASE_ALLOWED_INTERACTION_PATTERNS.some((pattern) => pattern.test(relativePath))) {
-    return true;
-  }
-
-  if (
-    isTTSEnabledByEnv() &&
-    TTS_INTERACTION_PATTERNS.some((pattern) => pattern.test(relativePath))
-  ) {
-    return true;
-  }
-
-  return false;
+  return BASE_ALLOWED_INTERACTION_PATTERNS.some((pattern) => pattern.test(relativePath));
 }
 
 async function getAllInteractionFiles(directory, fileList = []) {

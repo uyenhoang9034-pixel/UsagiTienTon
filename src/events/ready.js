@@ -1,7 +1,6 @@
 import { Events } from 'discord.js';
 
 import { logger } from '../utils/logger.js';
-import { isTTSEnabledByEnv } from '../config/ttsConfig.js';
 import { initWordGuessAutoResume } from '../services/wordGuessService.js';
 import { initHskAutoResume } from '../services/hskService.js';
 import { initForumStoreSync } from '../services/forumStoreService.js';
@@ -37,10 +36,6 @@ export default {
       logger.warn('Could not initialize Forum Store sync:', error);
     }
 
-    logger.info(
-      isTTSEnabledByEnv()
-        ? 'Usagi ready: Kết Hôn + Voice TTS + AI.'
-        : 'Usagi ready: Kết Hôn + AI (TTS đang tắt để tiết kiệm RAM).',
-    );
+    logger.info('Usagi ready: Kết Hôn + AI.');
   },
 };

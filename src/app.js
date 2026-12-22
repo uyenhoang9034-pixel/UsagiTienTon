@@ -3,6 +3,9 @@ import 'dotenv/config';
 import {
   Client,
   Collection,
+  GatewayIntentBits,
+  Options,
+  Partials,
   Routes,
 } from 'discord.js';
 
@@ -10,10 +13,6 @@ import { REST } from '@discordjs/rest';
 import express from 'express';
 
 import config from './config/application.js';
-import {
-  buildBotClientOptions,
-  isTTSEnabledByEnv,
-} from './config/ttsConfig.js';
 
 import {
   initializeDatabase,
@@ -29,10 +28,56 @@ import {
   loadCommands,
   registerCommands as registerSlashCommands,
 } from './handlers/loaders/commandLoader.js';
-import { registerSantaWorkshopRoutes } from './services/santaWorkshopRoutes.js';
 
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function buildBotClientOptions() {
+  return {
+    intents: [
+      GatewayIntentBits.Guilds,
+      GatewayIntentBits.GuildMessages,
+      GatewayIntentBits.DirectMessages,
+      GatewayIntentBits.MessageContent,
+    ],
+    partials: [
+      Partials.Message,
+      Partials.Channel,
+      Partials.User,
+    ],
+    makeCache: Options.cacheWithLimits({
+      ...Options.DefaultMakeCacheSettings,
+      GuildMemberManager: 10,
+      UserManager: 10,
+      MessageManager: 1,
+      GuildEmojiManager: 0,
+      GuildStickerManager: 0,
+      ReactionManager: 0,
+      ReactionUserManager: 0,
+      StageInstanceManager: 0,
+      AutoModerationRuleManager: 0,
+      GuildScheduledEventManager: 0,
+      GuildBanManager: 0,
+      GuildInviteManager: 0,
+      ThreadManager: 0,
+      ThreadMemberManager: 0,
+      ApplicationCommandManager: 0,
+      BaseGuildEmojiManager: 0,
+      VoiceStateManager: 0,
+    }),
+    sweepers: {
+      ...Options.DefaultSweeperSettings,
+      messages: {
+        interval: 60,
+        lifetime: 60,
+      },
+      users: {
+        interval: 60,
+        filter: () => (user) => user.id !== user.client.user?.id,
+      },
+    },
+  };
+}
 
 class UsagiTienTonBot extends Client {
   constructor() {
@@ -144,7 +189,7 @@ class UsagiTienTonBot extends Client {
       await this.registerCommands();
 
       startupLog(
-        `ONLINE ✅ | ${this.commands.size} commands | ${this.buttons.size} buttons | ${this.selectMenus.size} menus | TTS: ${isTTSEnabledByEnv() ? 'ENABLED 🎙️' : 'DISABLED 💤'}`,
+        `ONLINE ✅ | ${this.commands.size} commands | ${this.buttons.size} buttons | ${this.selectMenus.size} menus`,
       );
 
       const engines = [];
@@ -182,12 +227,9 @@ class UsagiTienTonBot extends Client {
       res.status(200).json({
         status: 'healthy',
         discordReady: this.isReady(),
-        ttsEnabled: isTTSEnabledByEnv(),
         uptime: process.uptime(),
       }),
     );
-
-    registerSantaWorkshopRoutes(app, this);
 
     this.webServer = app.listen(port, host, () => {
       startupLog(`Web server listening on ${host}:${port}`);
@@ -225,13 +267,6 @@ class UsagiTienTonBot extends Client {
     shutdownLog(`Usagi Tiên Tôn shutting down (${reason})...`);
 
     try {
-      if (isTTSEnabledByEnv()) {
-        try {
-          const { ttsManager } = await import('./services/tts/ttsManager.js');
-          await ttsManager.stopAllSessions(`Bot shutdown (${reason})`);
-        } catch {}
-      }
-
       if (this.webServer) {
         await new Promise((resolve) => this.webServer.close(resolve));
       }

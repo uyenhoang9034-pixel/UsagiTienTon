@@ -1,5 +1,5 @@
 // database.js — facade hiện tại của Usagi Bot
-// Scope: Kết Hôn + Voice TTS + AI.
+// Scope: Kết Hôn + AI.
 
 import { pgDb } from './postgresDatabase.js';
 

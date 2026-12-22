@@ -3,7 +3,6 @@
  *
  * Scope hiện tại của bot:
  * - Kết Hôn
- * - TTS
  * - AI
  *
  * Một số helper cũ vẫn được giữ dạng compatibility export để các file facade
@@ -52,9 +51,6 @@ export const getHskUserProgressPrefix = (guildId) =>
 
 export const getHskUserRegistryKey = (guildId) =>
   `games:hsk:users:${guildId}`;
-
-export const getTTSGuildConfigKey = (guildId) =>
-  guildKey(guildId, 'tts', 'config');
 
 /**
  * =========================================================

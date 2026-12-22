@@ -10,9 +10,6 @@ export const commandAliases = {
   hskbxh: 'hsk-bxh',
   bxhhsk: 'hsk-bxh',
   'bxh-hsk': 'hsk-bxh',
-  ttsadmin: 'tts-admin',
-  ttstrangthai: 'ttstrangthai',
-  'tts-trangthai': 'ttstrangthai',
 };
 
 export const subcommandAliases = {

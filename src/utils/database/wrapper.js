@@ -7,7 +7,6 @@ import { logger } from '../logger.js';
  *
  * Scope giữ lại:
  * - Kết Hôn
- * - TTS
  * - AI
  */
 class DatabaseWrapper {
